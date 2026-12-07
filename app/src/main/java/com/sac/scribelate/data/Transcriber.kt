@@ -92,6 +92,7 @@ class Transcriber(context: Context, private val settings: Settings) {
                         fileName = audio.uploadName,
                         mimeType = audio.mimeType,
                         apiKey = key,
+                        modelId = settings.geminiModel,
                         sourceLanguageName = sourceLangName,
                         targetLanguageName = Languages.nameForCode(targetCode),
                         targetLanguageCode = targetCode,

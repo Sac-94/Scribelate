@@ -3,6 +3,7 @@ package com.sac.scribelate.data
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.sac.scribelate.api.GeminiTranslateApi
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -19,6 +20,12 @@ class Settings(context: Context) {
     var geminiApiKey: String
         get() = prefs.getString(KEY_GEMINI, "").orEmpty()
         set(value) = prefs.edit { putString(KEY_GEMINI, value) }
+
+    var geminiModel: String
+        get() = GeminiTranslateApi.Model.fromId(prefs.getString(KEY_GEMINI_MODEL, null)).id
+        set(value) = prefs.edit {
+            putString(KEY_GEMINI_MODEL, GeminiTranslateApi.Model.fromId(value).id)
+        }
 
     /** `null` means the user never chose, so the app follows the system theme. */
     var darkMode: Boolean?
@@ -136,6 +143,7 @@ class Settings(context: Context) {
         const val PREFS_NAME = "transcribe_prefs"
         const val KEY_ELEVEN_LABS = "elevenLabsKey"
         const val KEY_GEMINI = "geminiApiKey"
+        const val KEY_GEMINI_MODEL = "gemini_model"
         const val KEY_DARK_MODE = "dark_mode"
         const val KEY_COLOR_THEME = "color_theme"
         const val KEY_USE_TRANSLATE_APP = "use_translate_app"

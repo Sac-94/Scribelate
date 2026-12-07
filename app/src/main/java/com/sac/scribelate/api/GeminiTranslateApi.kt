@@ -1,5 +1,6 @@
 package com.sac.scribelate.api
 
+import com.sac.scribelate.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -20,11 +21,56 @@ import java.util.concurrent.TimeUnit
  * (requires only a Gemini API key).
  */
 object GeminiTranslateApi {
-    internal const val MODEL_ID = "gemini-3.5-flash-lite"
+    enum class Model(
+        val id: String,
+        val labelRes: Int,
+        val shortLabelRes: Int,
+        val summaryRes: Int,
+    ) {
+        FLASH_3_5_LITE(
+            id = "gemini-3.5-flash-lite",
+            labelRes = R.string.gemini_model_35_lite,
+            shortLabelRes = R.string.gemini_model_35_lite_short,
+            summaryRes = R.string.gemini_model_35_lite_desc,
+        ),
+        FLASH_3_8(
+            id = "gemini-3.8-flash",
+            labelRes = R.string.gemini_model_38_flash,
+            shortLabelRes = R.string.gemini_model_38_flash_short,
+            summaryRes = R.string.gemini_model_38_flash_desc,
+        ),
+        HYDROGEN_4(
+            id = "gemini-4-hydrogen",
+            labelRes = R.string.gemini_model_4_hydrogen,
+            shortLabelRes = R.string.gemini_model_4_hydrogen_short,
+            summaryRes = R.string.gemini_model_4_hydrogen_desc,
+        ),
+        NEON_4(
+            id = "gemini-4-neon",
+            labelRes = R.string.gemini_model_4_neon,
+            shortLabelRes = R.string.gemini_model_4_neon_short,
+            summaryRes = R.string.gemini_model_4_neon_desc,
+        );
+
+        companion object {
+            val DEFAULT = FLASH_3_5_LITE
+
+            fun fromId(id: String?): Model {
+                val trimmed = id?.trim().orEmpty()
+                return entries.firstOrNull { it.id == trimmed } ?: DEFAULT
+            }
+        }
+    }
+
+    internal const val DEFAULT_MODEL_ID = "gemini-3.5-flash-lite"
     private const val BASE_URL = "https://generativelanguage.googleapis.com"
-    private const val ENDPOINT = "$BASE_URL/v1beta/models/$MODEL_ID:generateContent"
     private const val FILES_UPLOAD_ENDPOINT = "$BASE_URL/upload/v1beta/files"
     private const val INLINE_MAX_BYTES = 14L * 1024L * 1024L
+
+    internal fun endpointFor(modelId: String): String {
+        val resolved = Model.fromId(modelId).id
+        return "$BASE_URL/v1beta/models/$resolved:generateContent"
+    }
 
     data class Result(
         val transcript: String,
@@ -58,6 +104,7 @@ object GeminiTranslateApi {
         fileName: String,
         mimeType: String?,
         apiKey: String,
+        modelId: String = DEFAULT_MODEL_ID,
         sourceLanguageName: String? = null,
         targetLanguageName: String = "English",
         targetLanguageCode: String = "en",
@@ -143,7 +190,7 @@ object GeminiTranslateApi {
                 .toRequestBody("application/json; charset=utf-8".toMediaType())
 
             val request = Request.Builder()
-                .url(ENDPOINT)
+                .url(endpointFor(modelId))
                 .header("x-goog-api-key", apiKey)
                 .post(requestBody)
                 .build()
@@ -276,7 +323,9 @@ object GeminiTranslateApi {
             if (parts != null) {
                 val sb = StringBuilder()
                 for (i in 0 until parts.length()) {
-                    val partText = parts.optJSONObject(i)?.optString("text").orEmpty()
+                    val part = parts.optJSONObject(i) ?: continue
+                    if (part.optBoolean("thought", false)) continue
+                    val partText = part.optString("text")
                     if (partText.isNotEmpty()) sb.append(partText)
                 }
                 val result = sb.toString().trim()

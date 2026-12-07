@@ -42,11 +42,13 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import com.sac.scribelate.api.GeminiTranslateApi
 import com.sac.scribelate.data.Languages
 import com.sac.scribelate.data.Settings
 import com.sac.scribelate.databinding.ActivityMainBinding
 import com.sac.scribelate.databinding.BottomSheetHistoryBinding
 import com.sac.scribelate.databinding.BottomSheetSettingsBinding
+import com.sac.scribelate.databinding.ItemGeminiModelBinding
 import com.sac.scribelate.databinding.ItemHistoryBinding
 import com.sac.scribelate.databinding.ItemThemeSwatchBinding
 import com.sac.scribelate.ui.ThemeManager
@@ -74,6 +76,7 @@ class MainActivity : AppCompatActivity() {
     private var settingsDialog: BottomSheetDialog? = null
     private var historyDialog: BottomSheetDialog? = null
     private var languageDialog: AlertDialog? = null
+    private var modelDialog: AlertDialog? = null
 
     private val cancelReopenRunnable = Runnable {
         viewModel.reopenSettingsOnCreate = false
@@ -169,6 +172,8 @@ class MainActivity : AppCompatActivity() {
         historyDialog = null
         languageDialog?.dismiss()
         languageDialog = null
+        modelDialog?.dismiss()
+        modelDialog = null
         super.onDestroy()
     }
 
@@ -378,6 +383,95 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun showGeminiModelPicker(onSelected: (() -> Unit)? = null) {
+        if (modelDialog?.isShowing == true) return
+        val activeModel = GeminiTranslateApi.Model.fromId(settings.geminiModel)
+        val density = resources.displayMetrics.density
+        val padHorizontal = (20 * density).toInt()
+        val padTop = (12 * density).toInt()
+        val padBottom = (4 * density).toInt()
+
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(padHorizontal, padTop, padHorizontal, padBottom)
+        }
+        val scrollView = androidx.core.widget.NestedScrollView(this).apply {
+            addView(container)
+        }
+
+        val primaryColor = MaterialColors.getColor(
+            container,
+            androidx.appcompat.R.attr.colorPrimary,
+        )
+        val primaryContainerColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorPrimaryContainer,
+        )
+        val onPrimaryContainerColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorOnPrimaryContainer,
+        )
+        val surfaceContainerColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorSurfaceContainer,
+        )
+        val onSurfaceColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorOnSurface,
+        )
+        val onSurfaceVariantColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorOnSurfaceVariant,
+        )
+        val outlineColor = MaterialColors.getColor(
+            container,
+            com.google.android.material.R.attr.colorOutlineVariant,
+        )
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.gemini_model_picker_title)
+            .setView(scrollView)
+            .setNegativeButton(R.string.action_cancel, null)
+            .setOnDismissListener { modelDialog = null }
+            .create()
+        modelDialog = dialog
+
+        val inflater = LayoutInflater.from(this)
+        for (model in GeminiTranslateApi.Model.entries) {
+            val item = ItemGeminiModelBinding.inflate(inflater, container, false)
+            val selected = model == activeModel
+            item.modelTitle.setText(model.labelRes)
+            item.modelDescription.setText(model.summaryRes)
+            item.modelCard.isSelected = selected
+            if (selected) {
+                item.modelCard.setCardBackgroundColor(primaryContainerColor)
+                item.modelCard.strokeWidth = (1.5f * density).toInt()
+                item.modelCard.strokeColor = primaryColor
+                item.modelTitle.setTextColor(onPrimaryContainerColor)
+                item.modelDescription.setTextColor(
+                    ColorUtils.setAlphaComponent(onPrimaryContainerColor, 210),
+                )
+                item.modelCheck.isVisible = true
+                item.modelCheck.imageTintList = ColorStateList.valueOf(onPrimaryContainerColor)
+            } else {
+                item.modelCard.setCardBackgroundColor(surfaceContainerColor)
+                item.modelCard.strokeWidth = (1f * density).toInt()
+                item.modelCard.strokeColor = outlineColor
+                item.modelTitle.setTextColor(onSurfaceColor)
+                item.modelDescription.setTextColor(onSurfaceVariantColor)
+                item.modelCheck.isVisible = false
+            }
+            item.modelCard.setOnClickListener {
+                settings.geminiModel = model.id
+                onSelected?.invoke()
+                dialog.dismiss()
+            }
+            container.addView(item.root)
+        }
+
+        dialog.show()
+    }
+
     private fun showSettingsSheet(focusActiveKey: Boolean = false) {
         if (settingsDialog?.isShowing == true) return
 
@@ -519,6 +613,12 @@ class MainActivity : AppCompatActivity() {
             sheet.targetLanguageValue.text = Languages.nameForCode(settings.targetLanguage)
         }
 
+        fun refreshGeminiModelRow() {
+            val model = GeminiTranslateApi.Model.fromId(settings.geminiModel)
+            sheet.geminiModelValue.setText(model.shortLabelRes)
+            sheet.geminiModelDesc.setText(model.summaryRes)
+        }
+
         fun styleChoiceCard(
             card: MaterialCardView,
             icon: ImageView,
@@ -581,6 +681,7 @@ class MainActivity : AppCompatActivity() {
             settings.useTranslateApp = !useGemini
             refreshEngineCards()
             applyModeVisibility(useGemini)
+            refreshGeminiModelRow()
             refreshLanguageRows()
             refreshQuickStatus()
             if (useGemini) {
@@ -596,6 +697,7 @@ class MainActivity : AppCompatActivity() {
         val useGeminiInitially = !settings.useTranslateApp
         refreshEngineCards()
         applyModeVisibility(useGeminiInitially)
+        refreshGeminiModelRow()
         refreshKeyStatuses()
         refreshLanguageRows()
 
@@ -616,6 +718,9 @@ class MainActivity : AppCompatActivity() {
             selectTranslationEngine(useGemini = true)
         }
 
+        sheet.geminiModelRow.setOnClickListener {
+            showGeminiModelPicker { refreshGeminiModelRow() }
+        }
         sheet.audioLanguageRow.setOnClickListener {
             showAudioLanguagePicker { refreshLanguageRows() }
         }

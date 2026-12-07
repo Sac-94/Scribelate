@@ -78,17 +78,31 @@
 
     <!-- Settings bottom sheet -->
     <string name="settings_title">Settings</string>
-    <string name="section_api_keys">API key</string>
-    <string name="section_translation">Engine &amp; languages</string>
+    <string name="section_engine">Engine &amp; setup</string>
+    <string name="section_languages">Languages</string>
     <string name="section_appearance">Appearance</string>
-    <string name="elevenlabs_label">ElevenLabs</string>
-    <string name="gemini_label">Gemini</string>
+    <string name="elevenlabs_label">ElevenLabs API key</string>
+    <string name="gemini_label">Gemini API key</string>
     <string name="key_status_saved">Connected ••••%1$s</string>
     <string name="key_status_saved_short">Connected</string>
     <string name="key_status_missing">Required for ElevenLabs mode</string>
     <string name="gemini_status_missing">Required for Gemini mode</string>
     <string name="hint_elevenlabs_key">ElevenLabs API key</string>
     <string name="hint_gemini_api_key">Gemini API key</string>
+    <string name="gemini_model_label">Model</string>
+    <string name="gemini_model_picker_title">Gemini model</string>
+    <string name="gemini_model_35_lite">Gemini 3.5 Flash-Lite</string>
+    <string name="gemini_model_35_lite_short">3.5 Flash-Lite</string>
+    <string name="gemini_model_35_lite_desc">Fastest &amp; lightest • Free tier</string>
+    <string name="gemini_model_38_flash">Gemini 3.8 Flash</string>
+    <string name="gemini_model_38_flash_short">3.8 Flash</string>
+    <string name="gemini_model_38_flash_desc">Better accents &amp; translation • Free tier</string>
+    <string name="gemini_model_4_hydrogen">Gemini 4 Hydrogen</string>
+    <string name="gemini_model_4_hydrogen_short">4 Hydrogen</string>
+    <string name="gemini_model_4_hydrogen_desc">Strongest multilingual quality • Free tier</string>
+    <string name="gemini_model_4_neon">Gemini 4 Neon</string>
+    <string name="gemini_model_4_neon_short">4 Neon</string>
+    <string name="gemini_model_4_neon_desc">Maximum reasoning • Paid tier only</string>
     <string name="spoken_language_label">Audio language</string>
     <string name="spoken_language_auto">Auto-detect</string>
     <string name="target_language_label">Translate to</string>

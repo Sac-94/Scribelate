@@ -109,4 +109,57 @@ class GeminiTranslateApiTest {
             assertEquals("Gemini stopped (RECITATION)", e.message)
         }
     }
+
+    @Test
+    fun parseCandidateText_skipsThoughtParts() {
+        val raw = """
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      { "thought": true, "text": "Let me analyze the audio carefully..." },
+                      { "text": "{\"transcript\":\"Hola\",\"translation\":\"Hello\"}" }
+                    ]
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+        val result = GeminiTranslateApi.parseTranscribeResult(raw)
+        assertEquals("Hola", result.transcript)
+        assertEquals("Hello", result.translation)
+    }
+
+    @Test
+    fun modelFromId_resolvesKnownAndFallsBackToDefault() {
+        assertEquals(
+            GeminiTranslateApi.Model.FLASH_3_5_LITE,
+            GeminiTranslateApi.Model.fromId("gemini-3.5-flash-lite"),
+        )
+        assertEquals(
+            GeminiTranslateApi.Model.FLASH_3_8,
+            GeminiTranslateApi.Model.fromId("gemini-3.8-flash"),
+        )
+        assertEquals(
+            GeminiTranslateApi.Model.HYDROGEN_4,
+            GeminiTranslateApi.Model.fromId("gemini-4-hydrogen"),
+        )
+        assertEquals(
+            GeminiTranslateApi.Model.NEON_4,
+            GeminiTranslateApi.Model.fromId("gemini-4-neon"),
+        )
+        assertEquals(
+            GeminiTranslateApi.Model.DEFAULT,
+            GeminiTranslateApi.Model.fromId("unknown-model"),
+        )
+        assertEquals(
+            GeminiTranslateApi.Model.DEFAULT,
+            GeminiTranslateApi.Model.fromId(null),
+        )
+        assertEquals(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+            GeminiTranslateApi.endpointFor("gemini-3.8-flash"),
+        )
+    }
 }
