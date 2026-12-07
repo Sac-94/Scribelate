@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+
+            <!-- Left Sound Waves -->
+            <group
+                android:name="waves_group"
+                android:pivotX="36"
+                android:pivotY="54">
+                <path
+                    android:fillColor="#00000000"
+                    android:pathData="M33,45c-2.2,2.2 -2.2,5.8 0,8c-2.2,2.2 -2.2,5.8 0,8"
+                    android:strokeColor="#EADDFF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2.5" />
+                <path
+                    android:fillColor="#00000000"
+                    android:pathData="M27,48c-1.5,1.5 -1.5,4.5 0,6c-1.5,1.5 -1.5,4.5 0,6"
+                    android:strokeAlpha="0.6"
+                    android:strokeColor="#EADDFF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2" />
+            </group>
+
+            <!-- Center Microphone -->
+            <group
+                android:name="mic_group"
+                android:pivotX="54"
+                android:pivotY="54">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M54,34c-4.4,0 -8,3.6 -8,8v12c0,4.4 3.6,8 8,8s8,-3.6 8,-8V42c0,-4.4 -3.6,-8 -8,-8z" />
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M67,52c0,7.2 -5.8,13 -13,13s-13,-5.8 -13,-13h-3c0,8.3 6.3,15.1 14.5,15.9V72h-5v3h13v-3h-5v-4.1c8.2,-0.8 14.5,-7.6 14.5,-15.9H67z" />
+            </group>
+
+            <!-- Right Transcribed Text Lines -->
+            <group
+                android:name="line_1_group"
+                android:pivotX="71.5"
+                android:pivotY="44.5">
+                <path
+                    android:fillColor="#EADDFF"
+                    android:pathData="M73,43h10c0.8,0 1.5,0.7 1.5,1.5s-0.7,1.5 -1.5,1.5H73c-0.8,0 -1.5,-0.7 -1.5,-1.5s0.7,-1.5 1.5,-1.5z" />
+            </group>
+            <group
+                android:name="line_2_group"
+                android:pivotX="71.5"
+                android:pivotY="52.5">
+                <path
+                    android:fillColor="#EADDFF"
+                    android:pathData="M73,51h14c0.8,0 1.5,0.7 1.5,1.5s-0.7,1.5 -1.5,1.5H73c-0.8,0 -1.5,-0.7 -1.5,-1.5s0.7,-1.5 1.5,-1.5z" />
+            </group>
+            <group
+                android:name="line_3_group"
+                android:pivotX="71.5"
+                android:pivotY="60.5">
+                <path
+                    android:fillColor="#EADDFF"
+                    android:pathData="M73,59h8c0.8,0 1.5,0.7 1.5,1.5s-0.7,1.5 -1.5,1.5H73c-0.8,0 -1.5,-0.7 -1.5,-1.5s0.7,-1.5 1.5,-1.5z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="mic_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.25"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.25"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="waves_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <set android:ordering="together">
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.0"
+                        android:valueTo="0.0"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="120"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.0"
+                        android:valueTo="0.0"
+                        android:valueType="floatType" />
+                </set>
+                <set android:ordering="together">
+                    <objectAnimator
+                        android:duration="320"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleX"
+                        android:valueFrom="0.0"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="320"
+                        android:interpolator="@android:interpolator/overshoot"
+                        android:propertyName="scaleY"
+                        android:valueFrom="0.0"
+                        android:valueTo="1.0"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="line_1_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="160"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="line_2_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="240"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="line_3_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:duration="320"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="0.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -15,9 +15,26 @@
         <item name="colorOnBackground">@color/on_background</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
         <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+    </style>
+
+    <!-- Material 3 Splash / Launch Theme -->
+    <style name="Theme.Transcribe.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/splash_icon_background</item>
+        <item name="windowSplashScreenAnimationDuration">650</item>
+        <item name="postSplashScreenTheme">@style/Theme.Transcribe</item>
     </style>
 
     <!--
@@ -39,14 +56,119 @@
         <item name="colorOnBackground">@color/on_background</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
         <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
         <item name="android:windowIsFloating">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.4</item>
+        <item name="android:backgroundDimAmount">0.45</item>
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
+    </style>
+
+    <!-- Material 3 Color Theme Overlays -->
+    <style name="ThemeOverlay.Transcribe.Ocean" parent="">
+        <item name="colorPrimary">@color/ocean_primary</item>
+        <item name="colorOnPrimary">@color/ocean_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ocean_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ocean_on_primary_container</item>
+        <item name="colorSecondary">@color/ocean_secondary</item>
+        <item name="colorSecondaryContainer">@color/ocean_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ocean_on_secondary_container</item>
+        <item name="colorTertiary">@color/ocean_tertiary</item>
+        <item name="android:colorBackground">@color/ocean_background</item>
+        <item name="colorSurface">@color/ocean_background</item>
+        <item name="colorSurfaceContainerLow">@color/ocean_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/ocean_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ocean_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.Transcribe.Teal" parent="">
+        <item name="colorPrimary">@color/teal_primary</item>
+        <item name="colorOnPrimary">@color/teal_on_primary</item>
+        <item name="colorPrimaryContainer">@color/teal_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/teal_on_primary_container</item>
+        <item name="colorSecondary">@color/teal_secondary</item>
+        <item name="colorSecondaryContainer">@color/teal_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/teal_on_secondary_container</item>
+        <item name="colorTertiary">@color/teal_tertiary</item>
+        <item name="android:colorBackground">@color/teal_background</item>
+        <item name="colorSurface">@color/teal_background</item>
+        <item name="colorSurfaceContainerLow">@color/teal_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/teal_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/teal_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.Transcribe.Forest" parent="">
+        <item name="colorPrimary">@color/forest_primary</item>
+        <item name="colorOnPrimary">@color/forest_on_primary</item>
+        <item name="colorPrimaryContainer">@color/forest_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/forest_on_primary_container</item>
+        <item name="colorSecondary">@color/forest_secondary</item>
+        <item name="colorSecondaryContainer">@color/forest_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/forest_on_secondary_container</item>
+        <item name="colorTertiary">@color/forest_tertiary</item>
+        <item name="android:colorBackground">@color/forest_background</item>
+        <item name="colorSurface">@color/forest_background</item>
+        <item name="colorSurfaceContainerLow">@color/forest_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/forest_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/forest_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.Transcribe.Sunset" parent="">
+        <item name="colorPrimary">@color/sunset_primary</item>
+        <item name="colorOnPrimary">@color/sunset_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sunset_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sunset_on_primary_container</item>
+        <item name="colorSecondary">@color/sunset_secondary</item>
+        <item name="colorSecondaryContainer">@color/sunset_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sunset_on_secondary_container</item>
+        <item name="colorTertiary">@color/sunset_tertiary</item>
+        <item name="android:colorBackground">@color/sunset_background</item>
+        <item name="colorSurface">@color/sunset_background</item>
+        <item name="colorSurfaceContainerLow">@color/sunset_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/sunset_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sunset_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.Transcribe.Rose" parent="">
+        <item name="colorPrimary">@color/rose_primary</item>
+        <item name="colorOnPrimary">@color/rose_on_primary</item>
+        <item name="colorPrimaryContainer">@color/rose_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/rose_on_primary_container</item>
+        <item name="colorSecondary">@color/rose_secondary</item>
+        <item name="colorSecondaryContainer">@color/rose_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/rose_on_secondary_container</item>
+        <item name="colorTertiary">@color/rose_tertiary</item>
+        <item name="android:colorBackground">@color/rose_background</item>
+        <item name="colorSurface">@color/rose_background</item>
+        <item name="colorSurfaceContainerLow">@color/rose_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/rose_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/rose_surface_container_high</item>
+    </style>
+
+    <style name="ThemeOverlay.Transcribe.Mono" parent="">
+        <item name="colorPrimary">@color/mono_primary</item>
+        <item name="colorOnPrimary">@color/mono_on_primary</item>
+        <item name="colorPrimaryContainer">@color/mono_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mono_on_primary_container</item>
+        <item name="colorSecondary">@color/mono_secondary</item>
+        <item name="colorSecondaryContainer">@color/mono_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mono_on_secondary_container</item>
+        <item name="colorTertiary">@color/mono_tertiary</item>
+        <item name="android:colorBackground">@color/mono_background</item>
+        <item name="colorSurface">@color/mono_background</item>
+        <item name="colorSurfaceContainerLow">@color/mono_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/mono_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/mono_surface_container_high</item>
     </style>
 </resources>

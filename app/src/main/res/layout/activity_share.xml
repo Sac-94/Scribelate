@@ -2,24 +2,27 @@
 <!-- The small window that opens over WhatsApp / Telegram when audio is shared to the app. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/popupContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:padding="8dp">
 
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/popupCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/popup_surface"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
         app:cardCornerRadius="28dp"
-        app:cardElevation="6dp">
+        app:cardElevation="8dp">
 
         <LinearLayout
+            android:id="@+id/popupContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="20dp"
-            android:paddingTop="6dp"
-            android:paddingHorizontal="8dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
             android:paddingBottom="12dp">
 
             <!-- Header -->
@@ -35,7 +38,8 @@
                     android:layout_weight="1"
                     android:text="@string/popup_title"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="?attr/colorOnSurface" />
+                    android:textColor="?attr/colorOnSurface"
+                    android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/openAppButton"
@@ -62,9 +66,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:minHeight="64dp"
+                android:minHeight="68dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="12dp">
+                android:paddingEnd="8dp">
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/progressIndicator"
@@ -79,8 +83,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:text="@string/status_preparing"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="16sp" />
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
             <!-- Result -->
@@ -88,6 +92,8 @@
                 android:id="@+id/resultScroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fadingEdgeLength="24dp"
+                android:requiresFadingEdge="vertical"
                 android:scrollbars="vertical"
                 android:visibility="gone">
 
@@ -96,17 +102,17 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingTop="8dp"
-                    android:paddingHorizontal="12dp"
+                    android:paddingEnd="8dp"
                     android:paddingBottom="8dp">
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/resultText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:lineSpacingMultiplier="1.1"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textColor="?attr/colorOnSurface"
-                        android:textIsSelectable="true"
-                        android:textSize="16sp" />
+                        android:textIsSelectable="true" />
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/translationLabel"
@@ -123,10 +129,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:lineSpacingMultiplier="1.1"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textColor="?attr/colorOnSurface"
                         android:textIsSelectable="true"
-                        android:textSize="16sp"
                         android:visibility="gone" />
                 </LinearLayout>
             </com.sac.scribelate.ui.MaxHeightScrollView>
@@ -137,10 +143,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingTop="12dp"
-                android:paddingHorizontal="12dp"
+                android:paddingEnd="8dp"
                 android:paddingBottom="8dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorError"
-                android:textSize="16sp"
                 android:visibility="gone" />
 
             <LinearLayout

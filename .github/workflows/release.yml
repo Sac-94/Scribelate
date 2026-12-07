@@ -37,13 +37,14 @@ jobs:
 
       - name: Decode Keystore
         id: decode_keystore
+        if: ${{ env.KEYSTORE_BASE64 != '' }}
         uses: timheuer/base64-to-file@v1.2
         with:
           fileName: 'release.keystore'
           encodedString: ${{ secrets.KEYSTORE_BASE64 }}
 
-      - name: Build Release APK
-        run: ./gradlew assembleRelease --no-daemon -Porg.gradle.java.installations.auto-download=false
+      - name: Run Unit Tests & Build Release APK
+        run: ./gradlew testDebugUnitTest assembleRelease --no-daemon -Porg.gradle.java.installations.auto-download=false
         env:
           KEYSTORE_FILE: ${{ steps.decode_keystore.outputs.filePath }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}

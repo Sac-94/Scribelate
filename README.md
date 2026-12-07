@@ -1,66 +1,64 @@
 # Scribelate 🎙️
 
-An elegant, modern, edge-to-edge Android application that effortlessly converts audio files and chat voice messages into written text in real time. Built with **Kotlin**, **Android Gradle Plugin 9.5+**, and **Material Design 3**.
+An elegant, modern, edge-to-edge Android application that converts audio files and chat voice messages into written text in real time. Built with **Kotlin**, **Android Gradle Plugin 9.5+**, and **Material Design 3**.
 
 ---
 
 ## ✨ Features
 
-- **Seamless Voice Message Share Target**: Share any audio or voice note directly from WhatsApp, Telegram, or other messaging apps straight into Scribelate via the floating bottom overlay—no need to switch out of your chat!
-- **Fast & Accurate Speech-to-Text**: Powered by the [ElevenLabs API](https://elevenlabs.io) for high-accuracy speech transcription.
-- **Instant Translation Options**:
-  - **Google Translate App Integration**: Hand off transcripts directly to the installed Google Translate app (no extra API key needed).
-  - **Cloud Translation API**: Translate transcripts directly within the app using your optional Google Cloud API Key.
+- **Seamless Voice Message Share Target**: Share any audio or voice note directly from WhatsApp, Telegram, or other messaging apps straight into Scribelate via an animated bottom overlay—no need to switch out of your chat!
+- **Two Clean Operating Modes** (choose either one in Settings):
+  - **ElevenLabs + Google Translate**: Fast, accurate speech-to-text powered by the [ElevenLabs API](https://elevenlabs.io) (`scribe_v3`) with one-tap handoff to the installed Google Translate app (requires only an ElevenLabs API key).
+  - **Gemini AI (All-in-One)**: Single-step multimodal audio transcription and in-app translation powered by `gemini-3.5-flash-lite` (requires only a Gemini API key—no ElevenLabs key needed).
 - **Modern Material Design 3 UI**:
-  - **Edge-to-Edge Experience**: Fully transparent system navigation and status bar integration for Android 15+.
-  - **Adaptive Icon**: Custom 3D adaptive launcher icon with Android 13+ themed monochrome icon support.
-  - **Exposed Dropdown Menus & Linear Progress Indicators**: Clean, accessible M3 input controls and loading indicators.
-  - **Dynamic Contrast & Theme Switching**: Full support for Light and Dark themes with automated Material 3 color tokens.
-- **Transcription History**: Easily view, copy, share, or manage past transcriptions.
+  - **Edge-to-Edge Experience**: Transparent system navigation and status bar integration with proper window insets.
+  - **Material 3 Themes & Dynamic Color**: Choose from System / Light / Dark modes plus 8 Material 3 color palettes (**Dynamic**, **Lavender**, **Ocean**, **Teal**, **Forest**, **Sunset**, **Rose**, **Mono**) applied live across both the main app and the share overlay.
+  - **Focused Home Screen & Instant Settings**: Keeps the main screen focused on picking and transcribing audio, with quick chips for audio language and active mode plus a clean, card-grouped Settings bottom sheet that surfaces only the controls and API key for your chosen mode.
+  - **Transcription History**: View, preview, restore, or delete past transcriptions from a Material 3 bottom sheet.
 
 ---
 
 ## 📱 How to Use
 
-### 1. Scribelate Voice Messages from WhatsApp / Telegram
+### 1. Transcribe Voice Messages from WhatsApp / Telegram
 1. Select a voice message or audio file in any chat app and tap **Share**.
 2. Choose **Scribelate**.
-3. A sleek floating card opens over your chat displaying the Scribelated text.
+3. A floating card opens over your chat displaying the transcribed text (and translation if using Gemini AI mode).
 4. Tap **Copy**, **Share**, or **Translate** as desired, then dismiss the overlay to return seamlessly to your conversation.
 
-### 2. Scribelate Local Audio Files
-1. Open the **Scribelate** app from your home screen or app drawer.
-2. Tap **Pick an audio file** to choose any local audio recording.
-3. Tap **Process Audio** to Scribelate and translate.
+### 2. Transcribe Local Audio Files
+1. Open **Scribelate** from your home screen or app drawer.
+2. Tap the **Audio file** card to choose one or more local audio recordings.
+3. View or copy the transcription and translation right away.
 
 ---
 
 ## ⚙️ Setup & Requirements
 
 - **Minimum Android Version**: Android 8.0 (API level 26) or higher.
-- **API Keys**:
-  - Open the app and save your **ElevenLabs API Key** (required for speech-to-text transcription).
-  - *(Optional)* Add a **Google Cloud Translation API Key** if you prefer in-app translation over handing off to the Google Translate app.
+- **API Key** (only one key is required depending on your chosen mode):
+  - **ElevenLabs + Google Translate mode**: Save your **ElevenLabs API Key**.
+  - **Gemini AI mode**: Save your **Gemini API Key** and pick your target language.
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 
 - **Language**: 100% Idiomatic Kotlin
-- **Build System**: Gradle 9.8.2 / AGP 9.5.0 (Built-in Kotlin & Java 21)
-- **UI Architecture**: ViewBinding, Material Design 3, Edge-to-Edge Window Insets
-- **Asynchronous Execution**: Kotlin Coroutines & Lifecycle Flow
-- **Network**: OkHttp 5.x
-- **CI/CD**: GitHub Actions (Automated Release APK Generation)
+- **Build System**: Gradle 9.8.2 / AGP 9.5.3 (Built-in Kotlin & Java 21)
+- **UI Architecture**: ViewBinding, AndroidX ViewModel, Material Design 3, Edge-to-Edge Window Insets
+- **Asynchronous Execution**: Kotlin Coroutines & StateFlow
+- **Network**: OkHttp 5.x (shared client & connection pool)
+- **CI/CD**: GitHub Actions (Automated Tests & Release APK Generation)
 
 ---
 
-## 📦 Building & Releases
+## 📦 Building & Testing
 
-To build the APK locally:
+To build the APK and run unit tests locally:
 
 ```bash
-./gradlew assembleRelease
+./gradlew testDebugUnitTest assembleRelease
 ```
 
 The GitHub Actions workflow automatically builds and publishes the latest Release APK artifact under the **Actions** tab on every push to `master`.

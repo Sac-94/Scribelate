@@ -1,6 +1,6 @@
 package com.sac.scribelate.data
 
-/** Target languages offered for translation (name to ISO code). */
+/** Languages offered for transcription and translation (name to ISO code). */
 object Languages {
     val targets: List<Pair<String, String>> = listOf(
         "English" to "en",
@@ -16,7 +16,7 @@ object Languages {
         "Russian" to "ru",
         "Italian" to "it",
         "Dutch" to "nl",
-        "Turkish" to "tr"
+        "Turkish" to "tr",
     )
 
     fun names(): List<String> = targets.map { it.first }
@@ -28,5 +28,9 @@ object Languages {
 
     fun codeAt(index: Int): String = targets.getOrElse(index) { targets[0] }.second
 
-    fun nameAt(index: Int): String = targets.getOrElse(index) { targets[0] }.first
+    fun nameForCode(code: String?): String = targets[indexOfCode(code)].first
+
+    /** Options for optional spoken-audio language selection (first entry = auto-detect). */
+    fun sourceOptions(autoLabel: String): List<Pair<String, String>> =
+        listOf(autoLabel to "") + targets
 }

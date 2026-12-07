@@ -4,38 +4,42 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.asRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 object ElevenLabsApi {
     private const val ENDPOINT = "https://api.elevenlabs.io/v1/speech-to-text"
-    private const val MODEL_ID = "scribe_v1"
+    internal const val MODEL_ID = "scribe_v3"
 
-    /** An error answer from ElevenLabs; [statusCode] lets callers tell a bad key (401) apart. */
-    class ApiException(val statusCode: Int, message: String) : IOException(message)
+    /**
+     * An error answer from ElevenLabs; [statusCode] and [errorStatus] (from `detail.status`)
+     * let callers distinguish a bad key from quota, permission, or network issues.
+     */
+    class ApiException(
+        val statusCode: Int,
+        val errorStatus: String?,
+        message: String,
+    ) : IOException(message)
 
-    private val client = OkHttpClient.Builder()
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(120, TimeUnit.SECONDS)
-        .writeTimeout(120, TimeUnit.SECONDS)
-        .build()
+    internal data class ErrorDetail(
+        val status: String?,
+        val message: String,
+    )
 
     /**
      * Streams [audio] to ElevenLabs and returns the transcript.
-     * [languageCode] null means auto-detect, which is what voice notes want.
+     * [languageCode] null means auto-detect, which is what most voice notes want.
      */
     suspend fun transcribe(
         audio: File,
         fileName: String,
         mimeType: String?,
         apiKey: String,
-        languageCode: String? = null
+        languageCode: String? = null,
     ): String = withContext(Dispatchers.IO) {
         val mediaType = audioMediaType(fileName, mimeType).toMediaType()
         val body = MultipartBody.Builder()
@@ -54,16 +58,17 @@ object ElevenLabsApi {
             .post(body.build())
             .build()
 
-        client.newCall(request).await().use { response ->
-            val raw = response.body?.string().orEmpty()
+        HttpClient.shared.newCall(request).await().use { response ->
+            val raw = response.body.string()
             if (!response.isSuccessful) {
-                throw ApiException(response.code, errorMessage(response.code, raw))
+                val parsed = parseErrorDetail(response.code, raw)
+                throw ApiException(response.code, parsed.status, parsed.message)
             }
             parseText(raw)
         }
     }
 
-    private fun audioMediaType(fileName: String, mimeType: String?): String {
+    internal fun audioMediaType(fileName: String, mimeType: String?): String {
         val byExtension = when (fileName.substringAfterLast('.', "").lowercase()) {
             "mp3" -> "audio/mpeg"
             "wav" -> "audio/wav"
@@ -72,35 +77,41 @@ object ElevenLabsApi {
             "aac" -> "audio/aac"
             "flac" -> "audio/flac"
             "webm" -> "audio/webm"
+            "3gp", "3gpp" -> "audio/3gpp"
+            "amr" -> "audio/amr"
             else -> null
         }
         if (byExtension != null) return byExtension
 
         // WhatsApp reports "audio/ogg; codecs=opus"; keep only the type itself.
         val declared = mimeType?.substringBefore(';')?.trim()?.lowercase()
-        return if (declared != null && declared.startsWith("audio/")) declared else "audio/mpeg"
+        return if ((declared != null) && declared.startsWith("audio/")) declared else "audio/mpeg"
     }
 
-    private fun errorMessage(code: Int, raw: String): String {
+    internal fun parseErrorDetail(code: Int, raw: String): ErrorDetail {
         val detail: Any? = try {
             JSONObject(raw).opt("detail")
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
-        val message = when (detail) {
+        val status = (detail as? JSONObject)
+            ?.let { it.optString("status").ifBlank { it.optString("code") } }
+            ?.takeIf { it.isNotBlank() }
+        val rawMessage = when (detail) {
             is JSONObject -> detail.optString("message").ifBlank { detail.optString("status") }
             is JSONArray -> detail.optJSONObject(0)?.optString("msg").orEmpty()
             is String -> detail
             else -> ""
         }
-        return when {
-            message.isNotBlank() -> "ElevenLabs: $message"
+        val message = when {
+            rawMessage.isNotBlank() -> "ElevenLabs: $rawMessage"
             code == 401 -> "ElevenLabs rejected the API key"
             else -> "ElevenLabs error ($code)"
         }
+        return ErrorDetail(status = status, message = message)
     }
 
-    private fun parseText(raw: String): String {
+    internal fun parseText(raw: String): String {
         val json = JSONObject(raw.ifBlank { "{}" })
         val text = json.optString("text", "")
         if (text.isNotBlank()) return text

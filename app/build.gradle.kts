@@ -26,9 +26,10 @@ android {
                 rootProject.file("release.keystore")
             }
 
-            if (keystoreFile.exists()) {
+            val keystorePassword = System.getenv("KEYSTORE_PASSWORD")
+            if (keystoreFile.exists() && keystoreFile.length() > 0L && !keystorePassword.isNullOrEmpty()) {
                 storeFile = keystoreFile
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                storePassword = keystorePassword
                 keyAlias = System.getenv("KEY_ALIAS")
                 keyPassword = System.getenv("KEY_PASSWORD")
             } else {
@@ -80,6 +81,7 @@ android {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
@@ -87,7 +89,7 @@ dependencies {
 
     implementation("androidx.activity:activity-ktx:1.13.0")
 
-    // OkHttp for the ElevenLabs and Google Translate API calls
+    // OkHttp for the ElevenLabs and Gemini API calls
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
 
     // Coroutines
@@ -95,4 +97,8 @@ dependencies {
 
     // Google Material 3
     implementation("com.google.android.material:material:1.14.0")
+
+    // Unit testing
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

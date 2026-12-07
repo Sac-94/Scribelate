@@ -17,6 +17,7 @@ import java.io.IOException
 object AudioCache {
     private const val DIR_NAME = "shared_audio"
     private const val MAX_AGE_MS = 60L * 60L * 1000L
+    private const val MAX_NAME_LENGTH = 80
 
     class CachedAudio(
         val file: File,
@@ -24,7 +25,7 @@ object AudioCache {
         val displayName: String,
         /** Same name made safe for the upload; keeps the file extension. */
         val uploadName: String,
-        val mimeType: String?
+        val mimeType: String?,
     )
 
     suspend fun copy(context: Context, uri: Uri): CachedAudio = withContext(Dispatchers.IO) {
@@ -36,15 +37,22 @@ object AudioCache {
         if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Could not create the cache folder")
         removeOldFiles(dir)
 
-        val safeName = name.replace(Regex("[^A-Za-z0-9._-]"), "_").take(80)
+        val safeName = sanitizeFileName(name)
         val target = File(dir, "${System.nanoTime()}_$safeName")
         try {
             val input = resolver.openInputStream(uri)
                 ?: throw IOException("Could not open the shared audio")
             input.use { source ->
-                target.outputStream().use { sink -> source.copyTo(sink) }
+                target.outputStream().use { sink ->
+                    val buffer = ByteArray(16 * 1024)
+                    while (true) {
+                        ensureActive()
+                        val read = source.read(buffer)
+                        if (read == -1) break
+                        sink.write(buffer, 0, read)
+                    }
+                }
             }
-            // If the window was closed during the copy, throw here so the catch deletes the file.
             ensureActive()
             if (target.length() == 0L) throw IOException("The shared audio is empty")
         } catch (e: Exception) {
@@ -52,6 +60,22 @@ object AudioCache {
             throw e
         }
         CachedAudio(target, name, safeName, resolver.getType(uri))
+    }
+
+    /** Sanitizes [name] while keeping the file extension intact even for long names. */
+    internal fun sanitizeFileName(name: String): String {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return "audio"
+        val cleaned = trimmed.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        if (cleaned.length <= MAX_NAME_LENGTH) return cleaned
+
+        val dotIndex = cleaned.lastIndexOf('.')
+        if ((dotIndex > 0) && (dotIndex < cleaned.length - 1)) {
+            val ext = cleaned.substring(dotIndex).take(12)
+            val baseMax = (MAX_NAME_LENGTH - ext.length).coerceAtLeast(1)
+            return cleaned.substring(0, dotIndex).take(baseMax) + ext
+        }
+        return cleaned.take(MAX_NAME_LENGTH)
     }
 
     fun displayName(context: Context, uri: Uri): String {
@@ -64,7 +88,7 @@ object AudioCache {
                     if (index >= 0) name = cursor.getString(index)
                 }
             }
-        } catch (ignored: Exception) {
+        } catch (_: Exception) {
             // Some providers refuse the query; fall back to the URI below.
         }
         val resolved = name
