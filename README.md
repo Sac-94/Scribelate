@@ -7,13 +7,13 @@ An elegant, modern, edge-to-edge Android application that converts audio files a
 ## ✨ Features
 
 - **Seamless Voice Message Share Target**: Share any audio or voice note directly from WhatsApp, Telegram, or other messaging apps straight into Scribelate via an animated bottom overlay—no need to switch out of your chat!
-- **Two Clean Operating Modes** (choose either one in Settings):
+- **Two Clean Operating Modes** (choose either one from the first-run banner or Settings):
   - **ElevenLabs + Google Translate**: Fast, accurate speech-to-text powered by the [ElevenLabs API](https://elevenlabs.io) (`scribe_v3`) with one-tap handoff to the installed Google Translate app (requires only an ElevenLabs API key).
-  - **Gemini AI (All-in-One)**: Single-step multimodal audio transcription and in-app translation powered by `gemini-3.5-flash-lite` (requires only a Gemini API key—no ElevenLabs key needed).
+  - **Gemini AI (All-in-One)**: Single-step multimodal audio transcription and in-app translation with a **Gemini Model Picker** (`gemini-3.5-flash-lite` default, `gemini-3.8-flash`, `gemini-4-hydrogen`, and `gemini-4-neon`) and automatic Files API upload for large recordings (requires only a Gemini API key—no ElevenLabs key needed).
 - **Modern Material Design 3 UI**:
-  - **Edge-to-Edge Experience**: Transparent system navigation and status bar integration with proper window insets.
+  - **Edge-to-Edge & Launch Animation**: Transparent system navigation and status bar integration with proper window insets, plus an animated Material 3 splash logo on cold launch.
   - **Material 3 Themes & Dynamic Color**: Choose from System / Light / Dark modes plus 8 Material 3 color palettes (**Dynamic**, **Lavender**, **Ocean**, **Teal**, **Forest**, **Sunset**, **Rose**, **Mono**) applied live across both the main app and the share overlay.
-  - **Focused Home Screen & Instant Settings**: Keeps the main screen focused on picking and transcribing audio, with quick chips for audio language and active mode plus a clean, card-grouped Settings bottom sheet that surfaces only the controls and API key for your chosen mode.
+  - **Focused Home Screen & Instant Settings**: Clean audio-first home screen with quick language/mode chips, a dual-option first-run setup banner (**ElevenLabs** or **Gemini AI**), and a card-grouped Settings bottom sheet (**Engine & setup**, **Languages**, **Appearance**) that surfaces only the controls and API key for your chosen mode.
   - **Transcription History**: View, preview, restore, or delete past transcriptions from a Material 3 bottom sheet.
 
 ---
@@ -38,18 +38,18 @@ An elegant, modern, edge-to-edge Android application that converts audio files a
 - **Minimum Android Version**: Android 8.0 (API level 26) or higher.
 - **API Key** (only one key is required depending on your chosen mode):
   - **ElevenLabs + Google Translate mode**: Save your **ElevenLabs API Key**.
-  - **Gemini AI mode**: Save your **Gemini API Key** and pick your target language.
+  - **Gemini AI mode**: Save your **Gemini API Key**, pick your preferred Gemini model, and choose your target translation language.
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 
 - **Language**: 100% Idiomatic Kotlin
-- **Build System**: Gradle 9.8.2 / AGP 9.5.3 (Built-in Kotlin & Java 21)
-- **UI Architecture**: ViewBinding, AndroidX ViewModel, Material Design 3, Edge-to-Edge Window Insets
+- **Build System**: Gradle 9.9.3 / AGP 9.5.3 (Built-in Kotlin & Java 21)
+- **UI Architecture**: ViewBinding, AndroidX ViewModel, Material Design 3, Core SplashScreen, Edge-to-Edge Window Insets
 - **Asynchronous Execution**: Kotlin Coroutines & StateFlow
 - **Network**: OkHttp 5.x (shared client & connection pool)
-- **CI/CD**: GitHub Actions (Automated Tests & Release APK Generation)
+- **CI/CD**: GitHub Actions (Automated Tests & Signed Release APK Generation)
 
 ---
 

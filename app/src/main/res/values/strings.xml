@@ -52,7 +52,11 @@
     <string name="setup_subtitle">Add your API key to transcribe local audio and WhatsApp/Telegram voice notes.</string>
     <string name="setup_gemini_title">Connect Gemini AI</string>
     <string name="setup_gemini_subtitle">Add your Gemini API key to transcribe and translate audio in one step.</string>
+    <string name="setup_both_title">Add an API key to get started</string>
+    <string name="setup_both_subtitle">Choose Gemini AI for all-in-one transcription &amp; translation, or ElevenLabs + Google Translate.</string>
     <string name="setup_action">Add API key</string>
+    <string name="setup_action_elevenlabs">ElevenLabs</string>
+    <string name="setup_action_gemini">Gemini AI</string>
 
     <string name="process_audio">Transcribe</string>
     <string name="process_audio_again">Transcribe again</string>

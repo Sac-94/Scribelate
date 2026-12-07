@@ -251,6 +251,16 @@ class MainActivity : AppCompatActivity() {
 
         binding.settingsButton.setOnClickListener { showSettingsSheet() }
         binding.setupKeyButton.setOnClickListener { showSettingsSheet(focusActiveKey = true) }
+        binding.setupElevenLabsButton.setOnClickListener {
+            settings.useTranslateApp = true
+            refreshQuickStatus()
+            showSettingsSheet(focusActiveKey = true)
+        }
+        binding.setupGeminiButton.setOnClickListener {
+            settings.useTranslateApp = false
+            refreshQuickStatus()
+            showSettingsSheet(focusActiveKey = true)
+        }
         binding.historyButton.setOnClickListener { showHistorySheet() }
 
         binding.audioLanguageChip.setOnClickListener { showAudioLanguagePicker() }
@@ -294,19 +304,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshQuickStatus() {
         val useGemini = !settings.useTranslateApp
-        val missingActiveKey = if (useGemini) {
-            settings.geminiApiKey.isBlank()
-        } else {
-            settings.elevenLabsKey.isBlank()
-        }
+        val missingElevenKey = settings.elevenLabsKey.isBlank()
+        val missingGeminiKey = settings.geminiApiKey.isBlank()
+        val missingBothKeys = missingElevenKey && missingGeminiKey
+        val missingActiveKey = if (useGemini) missingGeminiKey else missingElevenKey
+
         binding.setupCard.isVisible = missingActiveKey
         if (missingActiveKey) {
-            binding.setupTitle.setText(
-                if (useGemini) R.string.setup_gemini_title else R.string.setup_title,
-            )
-            binding.setupSubtitle.setText(
-                if (useGemini) R.string.setup_gemini_subtitle else R.string.setup_subtitle,
-            )
+            if (missingBothKeys) {
+                binding.setupTitle.setText(R.string.setup_both_title)
+                binding.setupSubtitle.setText(R.string.setup_both_subtitle)
+            } else {
+                binding.setupTitle.setText(
+                    if (useGemini) R.string.setup_gemini_title else R.string.setup_title,
+                )
+                binding.setupSubtitle.setText(
+                    if (useGemini) R.string.setup_gemini_subtitle else R.string.setup_subtitle,
+                )
+            }
+            binding.setupElevenLabsButton.isVisible = missingBothKeys
+            binding.setupGeminiButton.isVisible = missingBothKeys
+            binding.setupKeyButton.isVisible = !missingBothKeys
         }
 
         binding.audioLanguageChip.text =
